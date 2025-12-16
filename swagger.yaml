@@ -1,0 +1,298 @@
+openapi: 3.0.0
+info:
+  title: API de Recetas
+  version: 1.0.0
+  description: API para gestionar recetas de cocina, con filtros, paginación y estadísticas.
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /recetas:
+    get:
+      summary: Obtener todas las recetas
+      description: Obtiene la lista de recetas con filtros, orden y paginación.
+      parameters:
+        - in: query
+          name: ingrediente
+          schema:
+            type: string
+          description: Filtrar por ingredientes (coma separados)
+        - in: query
+          name: modo
+          schema:
+            type: string
+            enum: [and, or]
+          description: Modo de filtro por ingredientes
+        - in: query
+          name: categoria
+          schema:
+            type: string
+        - in: query
+          name: dificultad
+          schema:
+            type: string
+            enum: [fácil, media, difícil]
+        - in: query
+          name: tiempo_max
+          schema:
+            type: integer
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: orden
+          schema:
+            type: string
+            enum: [tiempo_asc, tiempo_desc]
+      responses:
+        '200':
+          description: Lista de recetas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pagina:
+                    type: integer
+                  total:
+                    type: integer
+                  resultados:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Receta'
+                example:
+                  pagina: 1
+                  total: 6
+                  resultados:
+                    - id: 1
+                      nombre: pizza casera napolitana
+                      ingredientes: ["harina 000", "agua", "levadura", "sal", "aceite de oliva", "salsa de tomate", "mozzarella", "albahaca"]
+                      instrucciones: Mezclar harina, agua, levadura y sal. Amasar y dejar leudar 1 hora. Estirar, agregar salsa, mozzarella y hornear a temperatura alta. Finalizar con albahaca.
+                      categoria: comida
+                      tiempo: 90
+                      dificultad: media
+
+    post:
+      summary: Crear una nueva receta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecetaInput'
+            example:
+              nombre: ensalada de quinoa
+              ingredientes: ["quinoa", "tomate", "pepino", "cebolla morada", "pimiento rojo", "aceite de oliva", "jugo de limón", "sal", "perejil"]
+              instrucciones: Cocinar quinoa. Mezclar con verduras picadas. Aliñar con aceite, limón y sal.
+              categoria: vegano
+              tiempo: 25
+              dificultad: fácil
+      responses:
+        '201':
+          description: Receta creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receta'
+
+  /recetas/{id}:
+    get:
+      summary: Obtener receta por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Receta encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receta'
+        '404':
+          description: Receta no encontrada
+
+    put:
+      summary: Actualizar receta por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecetaInput'
+            example:
+              nombre: pizza casera napolitana
+              ingredientes: ["harina 000", "agua", "levadura", "sal", "aceite de oliva", "salsa de tomate", "mozzarella", "albahaca"]
+              instrucciones: Mezclar ingredientes, amasar, leudar, estirar, agregar salsa y hornear. Finalizar con albahaca.
+              categoria: comida
+              tiempo: 95
+              dificultad: media
+      responses:
+        '200':
+          description: Receta actualizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                  receta:
+                    $ref: '#/components/schemas/Receta'
+        '404':
+          description: Receta no encontrada
+
+    delete:
+      summary: Eliminar receta por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Receta eliminada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                  recetaEliminada:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Receta'
+        '404':
+          description: Receta no encontrada
+
+  /recetas/{id}/resumen:
+    get:
+      summary: Obtener resumen de ingredientes de una receta
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Resumen de ingredientes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  nombre:
+                    type: string
+                  ingredientes:
+                    type: array
+                    items:
+                      type: string
+                example:
+                  nombre: pizza casera napolitana
+                  ingredientes: ["harina 000", "agua", "levadura", "sal", "aceite de oliva", "salsa de tomate", "mozzarella", "albahaca"]
+        '404':
+          description: Receta no encontrada
+
+  /recetas/estadisticas:
+    get:
+      summary: Obtener estadísticas de recetas
+      responses:
+        '200':
+          description: Estadísticas de recetas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalRecetas:
+                    type: integer
+                  tiempoPromedio:
+                    type: number
+                  categorias:
+                    type: object
+                    additionalProperties:
+                      type: integer
+                example:
+                  totalRecetas: 6
+                  tiempoPromedio: 60
+                  categorias:
+                    comida: 2
+                    vegano: 2
+                    postre: 1
+
+components:
+  schemas:
+    Receta:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        ingredientes:
+          type: array
+          items:
+            type: string
+        instrucciones:
+          type: string
+        categoria:
+          type: string
+        tiempo:
+          type: integer
+        dificultad:
+          type: string
+          enum: [fácil, media, difícil]
+      example:
+        id: 1
+        nombre: pizza casera napolitana
+        ingredientes: ["harina 000", "agua", "levadura", "sal", "aceite de oliva", "salsa de tomate", "mozzarella", "albahaca"]
+        instrucciones: Mezclar harina, agua, levadura y sal. Amasar y dejar leudar 1 hora. Estirar, agregar salsa, mozzarella y hornear a temperatura alta. Finalizar con albahaca.
+        categoria: comida
+        tiempo: 90
+        dificultad: media
+
+    RecetaInput:
+      type: object
+      properties:
+        nombre:
+          type: string
+        ingredientes:
+          type: array
+          items:
+            type: string
+        instrucciones:
+          type: string
+        categoria:
+          type: string
+        tiempo:
+          type: integer
+        dificultad:
+          type: string
+          enum: [fácil, media, difícil]
+      required:
+        - nombre
+        - ingredientes
+        - instrucciones
+      example:
+        nombre: curry de garbanzos vegano
+        ingredientes: ["garbanzos", "leche de coco", "cebolla", "ajo", "jengibre", "tomate", "curry en polvo", "comino", "aceite", "sal"]
+        instrucciones: Saltear cebolla, ajo y jengibre. Agregar especias, tomate, garbanzos y leche de coco. Cocinar a fuego bajo 20 minutos.
+        categoria: vegano
+        tiempo: 30
+        dificultad: fácil

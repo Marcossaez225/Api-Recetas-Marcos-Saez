@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "nombre": "pizza casera napolitana",
+    "ingredientes": ["harina 000", "agua", "levadura", "sal", "aceite de oliva", "salsa de tomate", "mozzarella", "albahaca"],
+    "instrucciones": "Mezclar harina, agua, levadura y sal. Amasar y dejar leudar 1 hora. Estirar, agregar salsa, mozzarella y hornear a temperatura alta. Finalizar con albahaca.",
+    "categoria": "comida",
+    "tiempo": 90,
+    "dificultad": "media"
+  },
+  {
+    "id": 2,
+    "nombre": "lasagna boloñesa",
+    "ingredientes": ["carne picada", "cebolla", "ajo", "zanahoria", "tomate triturado", "placas de lasagna", "leche", "manteca", "harina", "queso rallado", "aceite", "sal", "pimienta"],
+    "instrucciones": "Preparar la salsa boloñesa con carne y verduras. Hacer salsa blanca. Armar capas alternando pasta, salsa y queso. Hornear 40 minutos.",
+    "categoria": "comida",
+    "tiempo": 120,
+    "dificultad": "difícil"
+  },
+  {
+    "id": 3,
+    "nombre": "risotto de hongos",
+    "ingredientes": ["arroz arborio", "hongos", "cebolla", "ajo", "caldo de verduras", "vino blanco", "manteca", "queso parmesano", "aceite de oliva", "sal"],
+    "instrucciones": "Rehogar cebolla y ajo. Agregar arroz y vino. Incorporar caldo de a poco hasta que el arroz esté cremoso. Finalizar con manteca y parmesano.",
+    "categoria": "comida",
+    "tiempo": 50,
+    "dificultad": "media"
+  },
+  {
+    "id": 4,
+    "nombre": "curry de garbanzos vegano",
+    "ingredientes": ["garbanzos", "leche de coco", "cebolla", "ajo", "jengibre", "tomate", "curry en polvo", "comino", "aceite", "sal"],
+    "instrucciones": "Saltear cebolla, ajo y jengibre. Agregar especias, tomate, garbanzos y leche de coco. Cocinar a fuego bajo 20 minutos.",
+    "categoria": "vegano",
+    "tiempo": 30,
+    "dificultad": "fácil"
+  },
+  {
+    "id": 5,
+    "nombre": "brownies de chocolate",
+    "ingredientes": ["chocolate", "manteca", "azúcar", "harina", "huevos", "vainilla", "sal"],
+    "instrucciones": "Derretir chocolate y manteca. Mezclar con azúcar, huevos y vainilla. Incorporar harina y sal. Hornear 25 minutos.",
+    "categoria": "postre",
+    "tiempo": 45,
+    "dificultad": "media"
+  },
+  {
+    "id": 6,
+    "nombre": "ensalada de quinoa",
+    "ingredientes": ["quinoa", "tomate", "pepino", "cebolla morada", "pimiento rojo", "aceite de oliva", "jugo de limón", "sal", "perejil"],
+    "instrucciones": "Cocinar quinoa. Mezclar con verduras picadas. Aliñar con aceite, limón y sal.",
+    "categoria": "vegano",
+    "tiempo": 25,
+    "dificultad": "fácil"
+  }
+]
