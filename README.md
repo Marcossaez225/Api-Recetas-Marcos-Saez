@@ -17,7 +17,7 @@ API desarrollada en Node.js para gestionar recetas de cocina, con almacenamiento
 1. Clonar el repositorio:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Marcossaez225/Api-Recetas-Marcos-Saez.git
 cd proyecto-recetas
 
     Instalar dependencias:
